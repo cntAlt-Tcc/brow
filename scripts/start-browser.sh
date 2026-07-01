@@ -1,3 +1,4 @@
+
 #!/usr/bin/env bash
 set -euo pipefail
 cd "$(cd "$(dirname "$0")" && pwd)/.."
@@ -23,7 +24,7 @@ if ! docker volume inspect browser-profile >/dev/null 2>&1; then
 fi
 
 echo "Ajustando permissões do volume browser-profile..."
-docker run --rm -v browser-profile:/data alpine sh -c 'chown -R 1000:1000 /data || true'
+docker run --rm -v browser-profile:/data alpine sh -c 'chown -R 1001:0 /data || true'
 
 echo "Subindo o serviço brow-browser..."
 docker compose up -d brow-browser

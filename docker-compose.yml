@@ -11,14 +11,17 @@ services:
   brow-browser:
     image: accetto/xubuntu-vnc-novnc-chrome:latest
     container_name: brow-browser
+    hostname: brow-browser
+    extra_hosts:
+      - "brow-browser:127.0.0.1"
     restart: unless-stopped
     environment:
       - VNC_PW=${BROW_PASSWORD}
-      - VNC_RESOLUTION=1600x900
+      - VNC_RESOLUTION=1280x720
       - VNC_PORT=5901
       - NO_VNC_PORT=6901
       - VNC_VIEW_ONLY=false
-      - VNC_COL_DEPTH=24
+      - VNC_COL_DEPTH=16
       - VNC_BLACKLIST_THRESHOLD=20
       - VNC_BLACKLIST_TIMEOUT=0
       - DISPLAY=:1
@@ -30,13 +33,28 @@ services:
       - --disable-dev-shm-usage
       - --disable-setuid-sandbox
       - --user-data-dir=/home/headless/.config/google-chrome
-      - --window-size=1600,900
+      - --window-size=1280,720
       - --start-maximized
+      - --disable-extensions
+      - --disable-background-networking
+      - --disable-sync
+      - --disable-default-apps
+      - --renderer-process-limit=1
+      - --disable-plugins
+      - --disable-plugins-discovery
+      - --no-default-browser-check
+      - --no-first-run
+      - --disable-background-timer-throttling
+      - --disable-hang-monitor
+      - --disable-breakpad
     ports:
-      - "127.0.0.1:6901:6901"
+      - "127.0.0.1:6902:6901"
     volumes:
       - browser-profile:/home/headless/.config:rw
-    shm_size: "1gb"
+    shm_size: "2gb"
+    tmpfs:
+      - /home/headless/.cache:size=256m
+      - /tmp:size=128m
 
 volumes:
   browser-profile:
