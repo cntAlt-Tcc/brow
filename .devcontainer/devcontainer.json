@@ -1,0 +1,16 @@
+{
+  "name": "Brow Browser Codespace",
+  "dockerComposeFile": ["../docker-compose.yml"],
+  "service": "workspace",
+  "workspaceFolder": "/workspace",
+  "runServices": ["brow-browser"],
+  "shutdownAction": "stopCompose",
+  "forwardPorts": [5800],
+  "portsAttributes": {
+    "5800": {
+      "label": "Brow browser noVNC",
+      "onAutoForward": "openBrowserPreview"
+    }
+  },
+  "postCreateCommand": "echo 'O serviço brow-browser é iniciado automaticamente pelo devcontainer. Se não estiver ativo, execute scripts/start-browser.sh no host.'"
+}
